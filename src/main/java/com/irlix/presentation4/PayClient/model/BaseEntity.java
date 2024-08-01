@@ -1,0 +1,31 @@
+package com.irlix.presentation4.PayClient.model;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.Column;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.io.Serializable;
+
+/**
+ * Create by dmitry on 01.08.2024
+ *
+ * @author : Dmitry Chernikov
+ * @date : 01.08.2024
+ * @project : PayClient
+ * Класс BaseEntity
+ */
+@MappedSuperclass
+@Getter
+@Setter
+public class BaseEntity implements Serializable {
+    @Id
+    @JsonIgnore
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", unique = true, nullable = false)
+    private long id;
+}

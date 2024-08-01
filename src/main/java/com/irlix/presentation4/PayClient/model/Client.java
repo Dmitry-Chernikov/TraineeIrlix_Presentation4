@@ -1,0 +1,43 @@
+package com.irlix.presentation4.PayClient.model;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Create by dmitry on 01.08.2024
+ *
+ * @author : Dmitry Chernikov
+ * @date : 01.08.2024
+ * @project : PayClient
+ * Класс Client
+ */
+@Entity(name = "Client")
+@Getter
+@Setter
+public class Client extends BaseEntity{
+
+    @Column(name = "name")
+    private String name; // имя клиента
+
+    @Column(name = "phone")
+    private String phone; // номер телефона клиента
+
+    @Column(name = "balance")
+    private float balance; // баланс клиента
+
+    @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Pay> pays = new ArrayList<>(); //  платежи клиента
+}
+
+//CascadeType.ALL указывает, что все операции, связанные с сущностью (например, сохранение, обновление или удаление),
+// должны автоматически выполняться для всех связанных сущностей.
+
+//orphanRemoval = true указывает, что если у родительской сущности есть связанные дочерние сущности, которые больше
+// не связаны с родительской сущностью, они должны быть удалены.

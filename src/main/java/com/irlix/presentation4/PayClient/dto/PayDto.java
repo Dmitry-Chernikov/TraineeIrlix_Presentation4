@@ -15,7 +15,7 @@ import java.time.LocalDate;
  */
 @Getter
 @Setter
-public class PayDto {
+public class PayDto extends AbstractDto {
 
     private LocalDate date; //Дата платежа
 
@@ -28,4 +28,5 @@ public class PayDto {
 
     private String description; //Описание платежа
 
+    private String nameClient; //Клиент платежа
 }

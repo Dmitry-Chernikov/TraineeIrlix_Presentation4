@@ -35,7 +35,7 @@ public class Pay extends BaseEntity{
     private String description; //Описание платежа
 
     @ManyToOne
-    @JoinColumn(name = "client_id")
+    @JoinColumn(name = "Client_id")
     private Client client; //Клиент платежа
 
 }

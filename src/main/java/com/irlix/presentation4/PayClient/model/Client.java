@@ -3,6 +3,7 @@ package com.irlix.presentation4.PayClient.model;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
@@ -32,7 +33,7 @@ public class Client extends BaseEntity{
     @Column(name = "balance")
     private float balance; // баланс клиента
 
-    @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "client", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Pay> pays = new ArrayList<>(); //  платежи клиента
 }
 
@@ -41,3 +42,6 @@ public class Client extends BaseEntity{
 
 //orphanRemoval = true указывает, что если у родительской сущности есть связанные дочерние сущности, которые больше
 // не связаны с родительской сущностью, они должны быть удалены.
+
+//fetch определяет тип загрузки родительской сущности, FetchType.LAZY при загрузке родительской сущности, дочерняя сущность загружена не будет, вместо нее будет создан proxy-объекта.
+// FetchType.EAGER при загрузке родительской сущности, дочерняя сущность будет загружена автоматически.

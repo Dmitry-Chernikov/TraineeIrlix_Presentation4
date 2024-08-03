@@ -1,0 +1,61 @@
+package com.irlix.presentation4.PayClient.controllers;
+
+import com.irlix.presentation4.PayClient.dto.PayDto;
+import com.irlix.presentation4.PayClient.services.PayService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Create by dmitry on 03.08.2024
+ *
+ * @author : Dmitry Chernikov
+ * @date : 03.08.2024
+ * @project : PayClient
+ * Класс PayController
+ */
+@RestController
+@RequestMapping(value = {"/"})
+@RequiredArgsConstructor
+public class PayController {
+    private final PayService payService;
+
+    @GetMapping(path = "/pays")
+    public List<PayDto> getAllPays() {
+        return payService.getAll();
+    }
+
+    @GetMapping(path = "/pays/{id}")
+    public ResponseEntity<PayDto> getPayById(@PathVariable("id") Long id) {
+        Optional<PayDto> payDto = Optional.ofNullable(payService.getById(id));
+        return payDto.map(dto -> new ResponseEntity<>(dto, HttpStatus.OK)).orElseGet(() -> new ResponseEntity<>(null, HttpStatus.NOT_FOUND));
+    }
+
+    @PostMapping(path = "/pays")
+    public PayDto createPay(@RequestBody PayDto payDto) {
+        return payService.save(payDto);
+    }
+
+    @PutMapping(path = "/pays/{id}")
+    public PayDto updatePay(@RequestBody PayDto payDto) {
+        return payService.save(payDto);
+    }
+
+    @DeleteMapping(path = "/pays/{id}")
+    @ResponseStatus(code = HttpStatus.NO_CONTENT)
+    public void deletePay(@PathVariable("id") Long id) {
+        payService.delete(id);
+    }
+}

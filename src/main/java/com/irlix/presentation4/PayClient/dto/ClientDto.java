@@ -17,7 +17,7 @@ import java.util.List;
  */
 @Getter
 @Setter
-public class ClientDto {
+public class ClientDto extends  AbstractDto{
 
     private String name; // имя клиента
 
@@ -28,5 +28,5 @@ public class ClientDto {
     private float balance; // баланс клиента
 
 
-    private List<Pay> pays = new ArrayList<>(); //  платежи клиента
+    private List<Pay> pays= new ArrayList<>(); //  платежи клиента
 }

@@ -11,6 +11,7 @@
 	<groupId>com.irlix.presentation4</groupId>
 	<artifactId>PayClient</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
+	<packaging>jar</packaging>
 	<name>PayClient</name>
 	<description>application to write off money from customers</description>
 	<url/>

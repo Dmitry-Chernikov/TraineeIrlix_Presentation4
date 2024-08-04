@@ -27,6 +27,8 @@ public class ClientDto extends  AbstractDto{
 
     private float balance; // баланс клиента
 
+    private List<Pay> inPays= new ArrayList<>(); // входящие платежи клиента
 
-    private List<Pay> pays= new ArrayList<>(); //  платежи клиента
+    private List<Pay> outPays= new ArrayList<>(); // исходящие платежи клиента
+
 }

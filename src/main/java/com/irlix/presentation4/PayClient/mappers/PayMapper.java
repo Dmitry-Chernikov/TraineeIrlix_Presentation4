@@ -16,8 +16,10 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface PayMapper {
 
-    @Mapping(target = "nameClient", source = "Client.name")
+    @Mapping(source = "recipient.name", target = "nameRecipients")
+    @Mapping(source = "client.name", target = "nameClient")
     PayDto toDto(Pay pay);
 
+    @Mapping(source = "nameClient", target = "client.name")
     Pay toEntity(PayDto payDto);
 }

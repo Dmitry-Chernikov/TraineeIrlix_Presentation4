@@ -28,5 +28,9 @@ public class PayDto extends AbstractDto {
 
     private String description; //Описание платежа
 
+
+    private String nameRecipients; //Клиент платежа
+
+
     private String nameClient; //Клиент платежа
 }

@@ -3,137 +3,54 @@
         xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
-                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.4.xsd">
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
 
-    <changeSet id="000" author="dimtry">
+    <changeSet id="000" author="Chernikov Dmitry">
 
-            <!--Имена продуктов-->
-            <createTable  tableName="products">
-                <column  name="id"  type="bigint" autoIncrement="true">
-                    <constraints  primaryKey="true"  nullable="false" primaryKeyName="pk_products"/>
-                </column>
-                <column  name="type_vegetable"  type="varchar(50)"/>
-            </createTable>
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="pay"/>
+            </not>
+        </preConditions>
 
-            <!--Еденица измерения-->
-            <createTable tableName="units">
-                <column name="id" type="bigint" autoIncrement="true">
-                    <constraints primaryKey="true" nullable="false"  primaryKeyName="pk_units"/>
-                </column>
-                <column name="unit_measurement" type="varchar(50)"/>
-                <column name="designation_unit" type="varchar(10)"/>
-            </createTable>
+        <!--Платежи клиентов-->
+        <createTable tableName="pay">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"  primaryKeyName="pk_pays"/>
+            </column>
 
-            <!--Тип склада-->
-            <createTable tableName="type_warehouse">
-                <column name="id" type="bigint" autoIncrement="true">
-                    <constraints primaryKey="true" nullable="false"  primaryKeyName="pk_typewarehouse"/>
-                </column>
-                <column name="name_warehouse" type="varchar(50)"/>
-            </createTable>
+            <column name="date" type="date">
+                <constraints  nullable="false"/>
+            </column>
 
-            <!--Клиент-->
-            <createTable tableName="clients">
-                <column name="id" type="bigint" autoIncrement="true">
-                    <constraints primaryKey="true" nullable="false"  primaryKeyName="pk_clients"/>
-                </column>
-                <column name="clint_name" type="varchar(50)"/>
-                <column name="code_unp" type="varchar(50)"/>
-                <column name="legal_address" type="varchar(50)"/>
-                <column name="telephone_number" type="varchar(50)"/>
-                <column name="full_name" type="varchar(50)"/>
-                <column name="working_position" type="varchar(50)"/>
-            </createTable>
+            <column name="sum" type="double">
+                <constraints  nullable="false"/>
+            </column>
 
-            <!--Сотрудник склада-->
-            <createTable tableName="employee">
-                <column name="id" type="bigint" autoIncrement="true">
-                    <constraints primaryKey="true" nullable="false" primaryKeyName="pk_employee"/>
-                </column>
-                <column name="full_name" type="varchar(50)"/>
-                <column name="date_birth" type="date"/>
-                <column name="working_position" type="varchar(50)"/>
-                <column name="address_accommodation" type="varchar(100)"/>
-                <column name="telephone_home" type="varchar(20)"/>
-                <column name="telephone_mobil" type="varchar(20)"/>
-            </createTable>
+            <column name="recipient_id" type="bigint">
+                <constraints  nullable="false"/>
+            </column>
 
-            <!--Поставщики-->
-            <createTable tableName="suppliers">
-                <column name="id" type="bigint" autoIncrement="true">
-                    <constraints primaryKey="true" nullable="false" primaryKeyName="pk_suppliers"/>
-                </column>
-                <column name="suppliers_name" type="varchar(50)"/>
-                <column name="code_unp" type="varchar(50)"/>
-                <column name="legal_address" type="varchar(50)"/>
-                <column name="telephone_number" type="varchar(20)"/>
-                <column name="full_name" type="varchar(50)"/>
-                <column name="working_position" type="varchar(50)"/>
-            </createTable>
+            <column name="description" type="varchar(50)"/>
 
-            <!--Товары-->
-            <createTable tableName="goods">
-                <column name="id" type="bigint" autoIncrement="true">
-                    <constraints primaryKey="true" nullable="false" primaryKeyName="pk_goods"/>
-                </column>
-                <!--Key-->
-                <column name="products_id" type="bigint"/>
-                <column name="name_variety" type="varchar(50)"/>
-                <column name="shelf_life" type="date"/>
-                <!--Key-->
-                <column name="units_id" type="bigint"/>
-                <column name="name_manufacture" type="varchar(100)"/>
-                <column name="manufacture_country" type="varchar(100)"/>
-            </createTable>
+            <column name="client_id" type="bigint">
+                <constraints  nullable="false"/>
+            </column>
+        </createTable>
 
-            <!--База продуктов-->
-            <createTable tableName="base_products">
-                <column name="id" type="bigint" autoIncrement="true">
-                    <constraints primaryKey="true" nullable="false" primaryKeyName="pk_baseproducts"/>
-                </column>
-                <column name="barcode" type="text"/>
-                <!--Key-->
-                <column name="type_warehouse_id" type="bigint"/>
-                <!--Key-->
-                <column name="goods_id" type="bigint"/>
-            </createTable>
-
-            <!--Приходная накладная-->
-            <createTable tableName="purchase">
-                <column name="id" type="bigint" autoIncrement="true">
-                    <constraints primaryKey="true" nullable="false" primaryKeyName="pk_purchase"/>
-                </column>
-                <column name="barcode" type="text"/>
-                <!--Key-->
-                <column name="base_products_id" type="bigint"/>
-                <column name="count_product" type="double"/>
-                <column name="name_suppliers" type="varchar(50)"/>
-                <!--Key-->
-                <column name="suppliers_id" type="bigint"/>
-                <!--Key-->
-                <column name="employee_id" type="bigint"/>
-                <column name="date_operation" type="date"/>
-                <column name="price_value" type="double"/>
-            </createTable>
-
-
-            <!--Расходная накладная-->
-            <createTable tableName="sales">
-                <column name="id" type="bigint" autoIncrement="true">
-                    <constraints primaryKey="true" nullable="false" primaryKeyName="pk_sales"/>
-                </column>
-                <column name="barcode" type="text"/>
-                <!--Key-->
-                <column name="base_products_id" type="bigint"/>
-                <column name="count_product" type="double"/>
-                <column name="name_client" type="varchar(50)"/>
-                <!--Key-->
-                <column name="clients_id" type="bigint"/>
-                <!--Key-->
-                <column name="employee_id" type="bigint"/>
-                <column name="date_operation" type="date"/>
-                <column name="price_value" type="double"/>
-            </createTable>
+        <!--Клиенты-->
+        <createTable  tableName="client">
+            <column  name="id"  type="bigint" autoIncrement="true">
+                <constraints  primaryKey="true"  nullable="false" primaryKeyName="pk_clients"/>
+            </column>
+            <column  name="name"  type="varchar(50)">
+                <constraints  nullable="false"/>
+            </column>
+            <column  name="phone"  type="varchar(50)"/>
+            <column  name="balance"  type="double">
+                <constraints  nullable="false"/>
+            </column>
+        </createTable>
 
     </changeSet>
 

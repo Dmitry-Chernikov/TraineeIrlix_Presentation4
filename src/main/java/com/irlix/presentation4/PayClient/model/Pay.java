@@ -4,8 +4,11 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
@@ -17,25 +20,30 @@ import java.util.Date;
  * @project : PayClient
  * Класс Pay
  */
-@Entity(name = "Pay")
+@Entity(name = "pay")
 @Getter
 @Setter
 public class Pay extends BaseEntity{
 
+    @DateTimeFormat(pattern="yyyy-MM-dd")
+
+
     @Column(name = "date")
+    @Temporal(TemporalType.DATE)
     private Date date; //Дата платежа
 
     @Column(name = "sum")
     private double sum; //Сумма платежа
 
-    @Column(name = "recipient")
-    private String recipient; //Получатель платежа
+    @ManyToOne
+    @JoinColumn(name = "recipient_id")
+    private Client recipient; //Получатели платежа
 
     @Column(name = "description")
     private String description; //Описание платежа
 
     @ManyToOne
-    @JoinColumn(name = "Client_id")
+    @JoinColumn(name = "client_id")
     private Client client; //Клиент платежа
 
 }

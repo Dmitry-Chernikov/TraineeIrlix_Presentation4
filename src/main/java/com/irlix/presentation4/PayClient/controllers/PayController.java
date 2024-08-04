@@ -1,8 +1,10 @@
 package com.irlix.presentation4.PayClient.controllers;
 
+import com.irlix.presentation4.PayClient.Exceptions.CustomExceptionHandler;
 import com.irlix.presentation4.PayClient.dto.PayDto;
 import com.irlix.presentation4.PayClient.services.PayService;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.service.spi.ServiceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -29,6 +31,7 @@ import java.util.Optional;
 @RestController
 @RequestMapping(value = {"/"})
 @RequiredArgsConstructor
+@CustomExceptionHandler
 public class PayController {
     private final PayService payService;
 
@@ -38,9 +41,15 @@ public class PayController {
     }
 
     @GetMapping(path = "/pays/{id}")
-    public ResponseEntity<PayDto> getPayById(@PathVariable("id") Long id) {
-        Optional<PayDto> payDto = Optional.ofNullable(payService.getById(id));
-        return payDto.map(dto -> new ResponseEntity<>(dto, HttpStatus.OK)).orElseGet(() -> new ResponseEntity<>(null, HttpStatus.NOT_FOUND));
+    public ResponseEntity<PayDto> getPayById(@PathVariable("id") Long id) throws ServiceException {
+        try {
+            return Optional.ofNullable(payService.getById(id)).map(dto -> new ResponseEntity<>(dto, HttpStatus.OK)).orElseGet(() -> new ResponseEntity<>(null, HttpStatus.NOT_FOUND));
+        } catch (ServiceException e) {
+            throw new ServiceException(e.toString());
+        }finally {
+            return new ResponseEntity<>(null, HttpStatus.OK);
+        }
+
     }
 
     @PostMapping(path = "/pays")

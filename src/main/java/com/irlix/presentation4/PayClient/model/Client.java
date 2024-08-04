@@ -19,7 +19,7 @@ import java.util.List;
  * @project : PayClient
  * Класс Client
  */
-@Entity(name = "Client")
+@Entity(name = "client")
 @Getter
 @Setter
 public class Client extends BaseEntity{
@@ -31,10 +31,13 @@ public class Client extends BaseEntity{
     private String phone; // номер телефона клиента
 
     @Column(name = "balance")
-    private float balance; // баланс клиента
+    private double balance; // баланс клиента
+
+    @OneToMany(mappedBy = "recipient", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Pay> inPays = new ArrayList<>(); // входящие платежи клиента
 
     @OneToMany(mappedBy = "client", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Pay> pays = new ArrayList<>(); //  платежи клиента
+    private List<Pay> outPays = new ArrayList<>(); // исходящие платежи клиента
 }
 
 //CascadeType.ALL указывает, что все операции, связанные с сущностью (например, сохранение, обновление или удаление),

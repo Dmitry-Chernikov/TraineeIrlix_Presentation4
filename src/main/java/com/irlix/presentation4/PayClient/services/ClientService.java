@@ -2,6 +2,7 @@ package com.irlix.presentation4.PayClient.services;
 
 import com.irlix.presentation4.PayClient.dto.ClientDto;
 import com.irlix.presentation4.PayClient.mappers.ClientMapper;
+import com.irlix.presentation4.PayClient.model.Pay;
 import com.irlix.presentation4.PayClient.repositories.ClientRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -19,6 +20,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class ClientService {
+
     private final ClientRepository clientRepository;
     private final ClientMapper clientMapper;
 
@@ -38,5 +40,11 @@ public class ClientService {
         clientRepository.deleteById(id);
     }
 
+    public List<Pay> getAllInPays(Long id) {
+        return getById(id).getInPays();
+    }
 
+    public List<Pay> getAllOutPays(Long id) {
+        return getById(id).getOutPays();
+    }
 }

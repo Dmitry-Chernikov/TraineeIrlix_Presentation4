@@ -63,7 +63,7 @@ class PayServiceTest {
         payDto.setRecipient("Bairn");
         payDto.setDescription("Payment for a burger");
         payDto.setNameClient("Dmitry");
-        payDto = payService.save(payDto);
+        payService.save(payDto);
         id = payDto.getId();
 
         assertEquals(payService.getById(id).getNameClient(), Objects.requireNonNull(payRepository.findById(id).orElse(null)).getClient().getName());

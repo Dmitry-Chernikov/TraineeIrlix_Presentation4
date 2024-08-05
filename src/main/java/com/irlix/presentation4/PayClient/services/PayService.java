@@ -5,6 +5,7 @@ import com.irlix.presentation4.PayClient.mappers.PayMapper;
 import com.irlix.presentation4.PayClient.repositories.PayRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -19,6 +20,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class PayService {
+    private final ClientService clientService;
     private final PayRepository payRepository;
     private final PayMapper payMapper;
 
@@ -30,11 +32,19 @@ public class PayService {
         return payRepository.findAll().stream().map(payMapper::toDto).toList();
     }
 
+    @Transactional
     public PayDto save(PayDto payDto) {
+        clientService.getById(payMapper.toEntity(payDto).getClient().getId()).setBalance(
+                (float) (clientService.getById(payMapper.toEntity(payDto).getClient().getId()).getBalance() - payDto.getSum()));
+
+        clientService.getById(payMapper.toEntity(payDto).getRecipient().getId()).setBalance(
+                (float) (clientService.getById(payMapper.toEntity(payDto).getRecipient().getId()).getBalance() + payDto.getSum()));
+
         return payMapper.toDto(payRepository.save(payMapper.toEntity(payDto)));
     }
 
     public void delete(Long id) {
         payRepository.deleteById(id);
     }
+
 }

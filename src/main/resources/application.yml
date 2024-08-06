@@ -5,6 +5,7 @@ spring:
     lazy-initialization: false
 
   jpa:
+    open-in-view: false
     show-sql: true
     hibernate:
       ddl-auto: validate

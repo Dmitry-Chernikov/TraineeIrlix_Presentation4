@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Create by dmitry on 03.08.2024
@@ -40,17 +41,17 @@ public class ClientController {
     }
 
     @GetMapping(path = "/clients/{id}/in/pays")
-    public List<Pay> getAllInPays(@PathVariable("id") Long id) {
+    public List<Pay> getAllInPays(@PathVariable("id") UUID id) {
         return clientService.getAllInPays(id);
     }
 
     @GetMapping(path = "/clients/{id}/out/pays")
-    public List<Pay> getAllOutPays(@PathVariable("id") Long id) {
+    public List<Pay> getAllOutPays(@PathVariable("id") UUID id) {
         return clientService.getAllOutPays(id);
     }
 
     @GetMapping(path = "/clients/{id}")
-    public ResponseEntity<ClientDto> getClientById(@PathVariable("id") Long id) throws ServiceException {
+    public ResponseEntity<ClientDto> getClientById(@PathVariable("id") UUID id) throws ServiceException {
         try {
             return Optional.ofNullable(clientService.getById(id)).map(dto -> new ResponseEntity<>(dto, HttpStatus.OK)).orElseGet(() -> new ResponseEntity<>(null, HttpStatus.NOT_FOUND));
         } catch (ServiceException e) {
@@ -73,7 +74,7 @@ public class ClientController {
 
     @DeleteMapping(path = "/clients/{id}")
     @ResponseStatus(code = HttpStatus.NO_CONTENT)
-    public void deleteClient(@PathVariable("id") Long id) {
+    public void deleteClient(@PathVariable("id") UUID id) {
         clientService.delete(id);
     }
 }

@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Create by dmitry on 03.08.2024
@@ -41,7 +42,7 @@ public class PayController {
     }
 
     @GetMapping(path = "/pays/{id}")
-    public ResponseEntity<PayDto> getPayById(@PathVariable("id") Long id) throws ServiceException {
+    public ResponseEntity<PayDto> getPayById(@PathVariable("id") UUID id) throws ServiceException {
         try {
             return Optional.ofNullable(payService.getById(id)).map(dto -> new ResponseEntity<>(dto, HttpStatus.OK)).orElseGet(() -> new ResponseEntity<>(null, HttpStatus.NOT_FOUND));
         } catch (ServiceException e) {
@@ -64,7 +65,7 @@ public class PayController {
 
     @DeleteMapping(path = "/pays/{id}")
     @ResponseStatus(code = HttpStatus.NO_CONTENT)
-    public void deletePay(@PathVariable("id") Long id) {
+    public void deletePay(@PathVariable("id") UUID id) {
         payService.delete(id);
     }
 }

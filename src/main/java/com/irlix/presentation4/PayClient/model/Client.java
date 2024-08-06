@@ -8,7 +8,7 @@ import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.ArrayList;
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -31,13 +31,13 @@ public class Client extends BaseEntity{
     private String phone; // номер телефона клиента
 
     @Column(name = "balance")
-    private double balance; // баланс клиента
+    private BigDecimal balance; // баланс клиента
 
     @OneToMany(mappedBy = "recipient", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Pay> inPays = new ArrayList<>(); // входящие платежи клиента
+    private List<Pay> inPays; // входящие платежи клиента
 
     @OneToMany(mappedBy = "client", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Pay> outPays = new ArrayList<>(); // исходящие платежи клиента
+    private List<Pay> outPays; // исходящие платежи клиента
 }
 
 //CascadeType.ALL указывает, что все операции, связанные с сущностью (например, сохранение, обновление или удаление),

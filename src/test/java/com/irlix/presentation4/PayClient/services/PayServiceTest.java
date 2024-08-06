@@ -18,9 +18,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -39,15 +41,16 @@ class PayServiceTest {
     //@Autowired
     private PayRepository payRepository; // = Mockito.mock(UnitsRepository.class);
 
+    @Mock
+    private ClientService clientService;
 
     //@InjectMocks //создаёт макет реализации, дополнительно вводит в него фиктивные реализации
-    private PayService payService;
-    private long id = 0;
+    private final PayService payService = new PayService(clientService, payRepository, payMapper);
+    private UUID id = new UUID(0,0);
 
 
     @BeforeEach // Выполнять пред каждым
     public void init() {
-        payService = new PayService(payRepository, payMapper);
     }
 
     @AfterEach
@@ -59,14 +62,14 @@ class PayServiceTest {
     void saveTest() {
         PayDto payDto = new PayDto();
         payDto.setDate(LocalDate.now());
-        payDto.setSum(450.10);
-        payDto.setRecipient("Bairn");
+        payDto.setSum(BigDecimal.valueOf(450.10));
+        payDto.getRecipientDto().setName("Bairn");
         payDto.setDescription("Payment for a burger");
-        payDto.setNameClient("Dmitry");
+        payDto.getClientDto().setName("Dmitry");
         payService.save(payDto);
         id = payDto.getId();
 
-        assertEquals(payService.getById(id).getNameClient(), Objects.requireNonNull(payRepository.findById(id).orElse(null)).getClient().getName());
+        assertEquals(payService.getById(id).getClientDto().getName(), Objects.requireNonNull(payRepository.findById(id).orElse(null)).getClient().getName());
     }
 
     @DisplayName("Тест findAllTest")
@@ -79,9 +82,9 @@ class PayServiceTest {
     @Test
     void updateTest() {
         PayDto payDto = payService.getById(id);
-        payDto.setNameClient("Vova");
+        payDto.getClientDto().setName("Vova");
         payService.save(payDto);
-        assertEquals(payService.getById(id).getNameClient(), Objects.requireNonNull(payRepository.findById(id).orElse(null)).getClient().getName());
+        assertEquals(payService.getById(id).getClientDto().getName(), Objects.requireNonNull(payRepository.findById(id).orElse(null)).getClient().getName());
     }
 
 

@@ -15,7 +15,7 @@
 
         <!--Платежи клиентов-->
         <createTable tableName="pay">
-            <column name="id" type="bigint" autoIncrement="true">
+            <column name="id" type="uuid" autoIncrement="1">
                 <constraints primaryKey="true" nullable="false"  primaryKeyName="pk_pays"/>
             </column>
 
@@ -23,31 +23,31 @@
                 <constraints  nullable="false"/>
             </column>
 
-            <column name="sum" type="double">
+            <column name="sum" type="java.math.BigDecimal">
                 <constraints  nullable="false"/>
             </column>
 
-            <column name="recipient_id" type="bigint">
+            <column name="recipient_id" type="uuid">
                 <constraints  nullable="false"/>
             </column>
 
             <column name="description" type="varchar(50)"/>
 
-            <column name="client_id" type="bigint">
+            <column name="client_id" type="uuid">
                 <constraints  nullable="false"/>
             </column>
         </createTable>
 
         <!--Клиенты-->
         <createTable  tableName="client">
-            <column  name="id"  type="bigint" autoIncrement="true">
+            <column  name="id"  type="uuid" autoIncrement="1">
                 <constraints  primaryKey="true"  nullable="false" primaryKeyName="pk_clients"/>
             </column>
             <column  name="name"  type="varchar(50)">
                 <constraints  nullable="false"/>
             </column>
             <column  name="phone"  type="varchar(50)"/>
-            <column  name="balance"  type="double">
+            <column  name="balance"  type="java.math.BigDecimal">
                 <constraints  nullable="false"/>
             </column>
         </createTable>

@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.io.Serializable;
+import java.util.UUID;
 
 /**
  * Create by dmitry on 01.08.2024
@@ -16,7 +17,7 @@ import java.io.Serializable;
 @Getter
 @Setter
 public class AbstractDto implements Serializable {
-    private long id;
+    private UUID id;
 }
 /*DTO (Data Transfer Object) - это объект, который используется
 для передачи данных между различными частями приложения.

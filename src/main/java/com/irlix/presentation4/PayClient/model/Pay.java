@@ -10,7 +10,8 @@ import lombok.Getter;
 import lombok.Setter;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import java.util.Date;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 /**
  * Create by dmitry on 01.08.2024
@@ -25,15 +26,13 @@ import java.util.Date;
 @Setter
 public class Pay extends BaseEntity{
 
-    @DateTimeFormat(pattern="yyyy-MM-dd")
-
-
+    @DateTimeFormat(pattern="yyyy-MM-dd hh:mm:ss")
     @Column(name = "date")
     @Temporal(TemporalType.DATE)
-    private Date date; //Дата платежа
+    private LocalDate date; //Дата платежа
 
     @Column(name = "sum")
-    private double sum; //Сумма платежа
+    private BigDecimal sum; //Сумма платежа
 
     @ManyToOne
     @JoinColumn(name = "recipient_id")

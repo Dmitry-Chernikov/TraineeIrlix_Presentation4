@@ -3,6 +3,7 @@ package com.irlix.presentation4.PayClient.dto;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
@@ -19,18 +20,11 @@ public class PayDto extends AbstractDto {
 
     private LocalDate date; //Дата платежа
 
+    private BigDecimal sum; //Сумма платежа
 
-    private double sum; //Сумма платежа
-
-
-    private String recipient; //Получатель платежа
-
+    private ClientDto recipientDto; //Получатель платежа
 
     private String description; //Описание платежа
 
-
-    private String nameRecipients; //Клиент платежа
-
-
-    private String nameClient; //Клиент платежа
+    private ClientDto clientDto; //Клиент платежа
 }

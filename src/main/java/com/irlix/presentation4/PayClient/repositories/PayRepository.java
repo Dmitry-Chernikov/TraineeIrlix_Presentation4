@@ -4,6 +4,8 @@ import com.irlix.presentation4.PayClient.model.Pay;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.UUID;
+
 /**
  * Create by dmitry on 03.08.2024
  *
@@ -13,5 +15,5 @@ import org.springframework.stereotype.Repository;
  * Iterface PayRepository
  */
 @Repository
-public interface PayRepository extends JpaRepository<Pay, Long> {
+public interface PayRepository extends JpaRepository<Pay, UUID> {
 }

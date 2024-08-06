@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Create by dmitry on 03.08.2024
@@ -24,7 +25,7 @@ public class ClientService {
     private final ClientRepository clientRepository;
     private final ClientMapper clientMapper;
 
-    public ClientDto getById(Long id) {
+    public ClientDto getById(UUID id) {
         return clientMapper.toDto(clientRepository.findById(id).orElse(null));
     }
 
@@ -36,15 +37,15 @@ public class ClientService {
         return clientMapper.toDto(clientRepository.save(clientMapper.toEntity(clientDto)));
     }
 
-    public void delete(Long id) {
+    public void delete(UUID id) {
         clientRepository.deleteById(id);
     }
 
-    public List<Pay> getAllInPays(Long id) {
+    public List<Pay> getAllInPays(UUID id) {
         return getById(id).getInPays();
     }
 
-    public List<Pay> getAllOutPays(Long id) {
+    public List<Pay> getAllOutPays(UUID id) {
         return getById(id).getOutPays();
     }
 }

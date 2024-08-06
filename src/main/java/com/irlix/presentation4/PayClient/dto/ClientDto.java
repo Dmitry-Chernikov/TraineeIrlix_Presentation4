@@ -4,7 +4,7 @@ import com.irlix.presentation4.PayClient.model.Pay;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.ArrayList;
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -21,14 +21,12 @@ public class ClientDto extends  AbstractDto{
 
     private String name; // имя клиента
 
-
     private String phone; // номер телефона клиента
 
+    private BigDecimal balance; // баланс клиента
 
-    private float balance; // баланс клиента
+    private List<Pay> inPays; // входящие платежи клиента
 
-    private List<Pay> inPays= new ArrayList<>(); // входящие платежи клиента
-
-    private List<Pay> outPays= new ArrayList<>(); // исходящие платежи клиента
+    private List<Pay> outPays; // исходящие платежи клиента
 
 }

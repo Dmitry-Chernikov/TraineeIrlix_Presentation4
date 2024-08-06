@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Create by dmitry on 03.08.2024
@@ -24,7 +25,7 @@ public class PayService {
     private final PayRepository payRepository;
     private final PayMapper payMapper;
 
-    public PayDto getById(Long id) {
+    public PayDto getById(UUID id) {
         return payMapper.toDto(payRepository.findById(id).orElse(null));
     }
 
@@ -35,15 +36,15 @@ public class PayService {
     @Transactional
     public PayDto save(PayDto payDto) {
         clientService.getById(payMapper.toEntity(payDto).getClient().getId()).setBalance(
-                (float) (clientService.getById(payMapper.toEntity(payDto).getClient().getId()).getBalance() - payDto.getSum()));
+                clientService.getById(payMapper.toEntity(payDto).getClient().getId()).getBalance().subtract(payDto.getSum()));
 
         clientService.getById(payMapper.toEntity(payDto).getRecipient().getId()).setBalance(
-                (float) (clientService.getById(payMapper.toEntity(payDto).getRecipient().getId()).getBalance() + payDto.getSum()));
+                clientService.getById(payMapper.toEntity(payDto).getRecipient().getId()).getBalance().subtract(payDto.getSum()));
 
         return payMapper.toDto(payRepository.save(payMapper.toEntity(payDto)));
     }
 
-    public void delete(Long id) {
+    public void delete(UUID id) {
         payRepository.deleteById(id);
     }
 

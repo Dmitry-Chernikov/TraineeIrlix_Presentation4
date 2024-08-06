@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="002" author="Chernikov Dmitry">
+
+        <loadData catalogName="client"
+                  commentLineStartsWith="//"
+                  encoding="UTF-8"
+                  file="data/client.csv"
+                  quotchar="'"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="client"
+                  usePreparedStatements="true">
+
+            <column header="ID"
+                    name="id"
+                    type="uuid" />
+
+            <column header="NAME"
+                    name="name"
+                    type="varchar(50)"/>
+
+            <column  header="PHONE"
+                     name="phone"
+                     type="varchar(50)"/>
+
+            <column header="BALANCE"
+                    name="balance"
+                    type="java.math.BigDecimal"/>
+        </loadData>
+
+        <loadData catalogName="pay"
+                  commentLineStartsWith="//"
+                  encoding="UTF-8"
+                  file="data/pay.csv"
+                  quotchar="'"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="pay"
+                  usePreparedStatements="true">
+
+            <column header="ID"
+                    name="id"
+                    type="uuid" />
+
+            <column header="DATE"
+                    name="date"
+                    type="date"/>
+
+            <column header="SUM"
+                    name="sum"
+                    type="java.math.BigDecimal"/>
+
+            <column header="RECIPIENT"
+                    name="recipient_id"
+                    type="uuid"/>
+
+            <column header="DESCRIPTION"
+                    name="description"
+                    type="varchar(50)"/>
+
+            <column header="CLIENT"
+                    name="client_id"
+                    type="uuid"/>
+        </loadData>
+
+    </changeSet>
+
+</databaseChangeLog>

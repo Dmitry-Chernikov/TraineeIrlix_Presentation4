@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: PayClient
+  main:
+    lazy-initialization: false
+
+  jpa:
+    open-in-view: false
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payclientdb
+    username: admin
+    password: admin
+    driver-class-name: org.postgresql.Driver
+
+  liquibase:
+    drop-first: true # Отбросить схему на стартап
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+
+server:
+  error:
+    include-message: always

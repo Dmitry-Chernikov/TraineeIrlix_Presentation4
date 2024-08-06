@@ -1,0 +1,9 @@
+### Создание нового ретро
+POST {{base_url}}/
+Content-Type: application/json
+{
+  "caption": "This is retro caption",
+  "description": "This is retro description"
+}
+
+<> end-request-body
